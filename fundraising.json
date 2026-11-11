@@ -1,25 +1,25 @@
 {
-  "goal": 650000,
+  "goal": 660000,
   "categories": [
     {
       "name": "Försäljning",
-      "amount": 0
+      "amount": 169625
     },
     {
       "name": "Disco",
-      "amount": 0
+      "amount": 41983
     },
     {
       "name": "Sponsring",
-      "amount": 0
+      "amount": 35753
     },
     {
       "name": "Anmälningsavgifter",
-      "amount": 0
+      "amount": 43400
     },
     {
       "name": "Aktiviteter",
-      "amount": 0
+      "amount": 53992
     }
   ]
 }

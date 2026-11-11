@@ -48,13 +48,15 @@
     h1 { margin: 0 0 6px; font-size: clamp(28px, 4vw, 40px); font-weight: 650; letter-spacing: -.03em; }
     header p { margin: 0; color: var(--muted); }
     .badge { padding: 9px 16px; border-radius: 999px; background: light-dark(#f7bd5b, #7d5a35); white-space: nowrap; transform: rotate(2deg); }
-    .fundraising { padding: 28px 38px 30px; border-bottom: 1px solid var(--grid); }
+    .fundraising { padding: 25px 38px 27px; border-bottom: 1px solid var(--grid); background: linear-gradient(120deg, color-mix(in srgb, var(--travel) 12%, transparent), transparent 58%); }
     .fundraising-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 16px; }
     .fundraising h2 { margin: 0 0 4px; font-size: 22px; font-weight: 650; letter-spacing: -.02em; }
     .fundraising p { margin: 0; color: var(--muted); font: 400 14px/1.4 system-ui, sans-serif; }
-    .fundraising-total { color: var(--ink); font-size: 18px; font-weight: 650; white-space: nowrap; }
-    .fundraising-meter { display: flex; height: 28px; overflow: hidden; border-radius: 999px; background: var(--grid); box-shadow: inset 0 1px 2px rgb(86 61 47 / 12%); }
-    .fundraising-segment { height: 100%; min-width: 0; transition: width .35s ease; }
+    .fundraising-summary { display: flex; align-items: center; gap: 12px; text-align: right; }
+    .fundraising-percent { min-width: 76px; color: var(--travel); font-size: 34px; font-weight: 750; line-height: 1; letter-spacing: -.04em; }
+    .fundraising-total { color: var(--ink); font-size: 15px; font-weight: 650; white-space: nowrap; }
+    .fundraising-meter { display: flex; height: 34px; overflow: hidden; border: 4px solid var(--surface); border-radius: 999px; background: var(--grid); box-shadow: 0 0 0 2px color-mix(in srgb, var(--travel) 24%, var(--grid)), inset 0 2px 3px rgb(86 61 47 / 14%); }
+    .fundraising-segment { height: 100%; min-width: 0; transition: width .35s ease; box-shadow: inset 0 7px 8px rgb(255 255 255 / 18%); }
     .fundraising-legend { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 14px; color: var(--muted); font: 400 13px/1.4 system-ui, sans-serif; }
     .fundraising-key { display: inline-flex; align-items: center; gap: 7px; }
     .fundraising-key::before { content: ""; width: 10px; height: 10px; border-radius: 3px; background: var(--key-color); }
@@ -168,6 +170,8 @@
     tbody tr:last-child td { border-bottom: 0; }
     tbody tr:hover { background: light-dark(#fff8ec, #392f2a); }
     td:first-child { font-weight: 650; }
+    tbody tr.is-past { color: light-dark(#a89c94, #8f837c); }
+    tbody tr.is-past .category { color: inherit; opacity: .68; }
     .date { white-space: nowrap; }
     .category {
       display: inline-flex;
@@ -198,12 +202,12 @@
   <main>
     <header>
       <div><h1>Toleransprojektet 2026-2027 Årshjul</h1><p>Aktiviteter i projektet - klicka för detaljer</p></div>
-      <div class="badge">14 saker på gång · sep-jun</div>
+      <div class="badge">15 saker på gång · sep-jun</div>
     </header>
     <section class="fundraising" aria-labelledby="fundraising-title">
       <div class="fundraising-head">
         <div><h2 id="fundraising-title">Insamling till resan</h2><p id="fundraising-status">Läser insamlingsdata…</p></div>
-        <div class="fundraising-total" id="fundraising-total">0 kr av 0 kr</div>
+        <div class="fundraising-summary"><div class="fundraising-percent" id="fundraising-percent">0 %</div><div class="fundraising-total" id="fundraising-total">0 kr av 0 kr</div></div>
       </div>
       <div class="fundraising-meter" id="fundraising-meter" role="progressbar" aria-label="Insamlat mot mål" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"></div>
       <div class="fundraising-legend" id="fundraising-legend"></div>
@@ -219,14 +223,15 @@
         <div class="row"><button type="button" class="task range" style="--day:34;--days:33;--color:var(--sales)" aria-expanded="false" aria-label="Försäljning Ullmax, 5 oktober till 6 november"><span class="info"><strong>Försäljning Ullmax</strong><span>5 okt - 6 nov · Försäljning</span><p>Försäljning av Ullmax.</p></span></button></div>
         <div class="row"><button type="button" class="task milestone" style="--day:45;--color:var(--disco)" aria-expanded="false" aria-label="Halloween disco, 16 oktober"><span class="info"><strong>Halloween disco</strong><span>16 okt · Disco</span><p>Disco på Morkarlbyhöjden med Halloween-tema.</p></span></button></div>
         <div class="row"><button type="button" class="task milestone" style="--day:46;--color:var(--event)" aria-expanded="false" aria-label="Toleransjoggen, 17 oktober"><span class="info"><strong>Toleransjoggen</strong><span>17 okt · Arrangemang</span><p>Springlopp i Hemus för att samla in pengar till projektet.</p></span></button></div>
+        <div class="row"><button type="button" class="task range" style="--day:64;--days:26;--color:var(--sales)" aria-expanded="false" aria-label="Försäljning Toalettpapper, 4 till 29 november"><span class="info"><strong>Försäljning Toalettpapper</strong><span>4-29 nov · Försäljning</span><p>Försäljning av toapapper och hushållspapper.</p></span></button></div>
         <div class="row"><button type="button" class="task milestone" style="--day:65;--color:var(--event)" aria-expanded="false" aria-label="Företagarfrukost Mora Hotell, 5 november"><span class="info"><strong>Företagarfrukost Mora Hotell</strong><span>5 nov · Arrangemang</span><p>Info om Toleransprojektet på företagarfrukosten.</p></span></button></div>
-        <div class="row"><button type="button" class="task range" style="--day:69;--days:28;--color:var(--sales)" aria-expanded="false" aria-label="Försäljning Toalettpapper, 9 november till 6 december"><span class="info"><strong>Försäljning Toalettpapper</strong><span>9 nov - 6 dec · Försäljning</span><p>Försäljning av toapapper och hushållspapper.</p></span></button></div>
         <div class="row"><button type="button" class="task milestone" style="--day:70;--color:var(--meeting)" aria-expanded="false" aria-label="Informationsmöte Toleransprojektet, 10 november"><span class="info"><strong>Informationsmöte Toleransprojektet</strong><span>10 nov · Möte</span><p>Informationsmöte med status om Toleransprojektet i Mora Gymnasiums Aula.</p></span></button></div>
-        <div class="row"><button type="button" class="task milestone" style="--day:89;--color:var(--event)" aria-expanded="false" aria-label="Julskyltningen, 29 november"><span class="info"><strong>Julskyltningen</strong><span>29 nov · Arrangemang</span><p>Försäljning av fika och kransar på julskyltningen.</p></span></button></div>
         <div class="row"><button type="button" class="task milestone" style="--day:90;--color:var(--event)" aria-expanded="false" aria-label="Fikaförsäljning Julshow, 30 november"><span class="info"><strong>Fikaförsäljning Julshow</strong><span>30 nov · Arrangemang</span><p>Fikaförsäljning på Kulturskolan Mirandas Julshow.</p></span></button></div>
         <div class="row"><button type="button" class="task milestone tip-up" style="--day:91;--color:var(--event)" aria-expanded="false" aria-label="Fikaförsäljning Julshow, 1 december"><span class="info"><strong>Fikaförsäljning Julshow</strong><span>1 dec · Arrangemang</span><p>Fikaförsäljning på Kulturskolan Mirandas Julshow.</p></span></button></div>
-        <div class="row"><button type="button" class="task milestone tip-up" style="--day:148;--color:var(--event)" aria-expanded="false" aria-label="Föreläsning Förintelsens Dag, 27 januari 2027"><span class="info"><strong>Föreläsning Förintelsens Dag</strong><span>27 jan 2027 · Arrangemang</span><p>Föreläsning i samband med Förintelsens minnesdag.</p></span></button></div>
-        <div class="row"><button type="button" class="task range goal to-left tip-up" style="--day:275;--days:4;--color:var(--travel)" aria-expanded="false" aria-label="Resa till Polen, preliminärt 3 till 6 juni 2027, projektets slutmål"><span class="info"><strong>Resa till Polen (Preliminärt) · Slutmål</strong><span>3-6 jun 2027 · Resa</span><p>Avslutande resan till Krakow i Polen.</p></span></button></div>
+        <div class="row"><button type="button" class="task milestone tip-up" style="--day:148;--color:var(--event)" aria-expanded="false" aria-label="Föreläsning Förintelsens Minnesdag, 27 januari 2027"><span class="info"><strong>Föreläsning Förintelsens Minnesdag</strong><span>27 jan 2027 · Arrangemang</span><p>Föreläsning i samband med Förintelsens minnesdag.</p></span></button></div>
+        <div class="row"><button type="button" class="task milestone tip-up" style="--day:164;--color:var(--disco)" aria-expanded="false" aria-label="Disco, preliminärt 12 februari 2027"><span class="info"><strong>Disco (Preliminärt)</strong><span>12 feb 2027 · Disco</span><p>Disco med tema Alla hjärtans dag.</p></span></button></div>
+        <div class="row"><button type="button" class="task range tip-up" style="--day:178;--days:8;--color:var(--event)" aria-expanded="false" aria-label="Jobb Vasaloppet, preliminärt 26 februari till 5 mars 2027"><span class="info"><strong>Jobb Vasaloppet (Preliminärt)</strong><span>26 feb-5 mar 2027 · Arrangemang</span><p>Arbetspass på Vasaloppet 30 och Stafettvasan.</p></span></button></div>
+        <div class="row"><button type="button" class="task range goal to-left tip-up" style="--day:275;--days:4;--color:var(--travel)" aria-expanded="false" aria-label="Resa till Polen, 3 till 6 juni 2027, projektets slutmål"><span class="info"><strong>Resa till Polen · Slutmål</strong><span>3-6 jun 2027 · Resa</span><p>Avslutande resan till Krakow i Polen.</p></span></button></div>
         <div class="legend" aria-label="Förklaring">
           <span class="dot" style="--swatch:var(--sales)">Försäljning</span><span class="dot" style="--swatch:var(--event)">Arrangemang</span><span class="dot" style="--swatch:var(--meeting)">Möte</span><span class="dot" style="--swatch:var(--disco)">Disco</span><span class="dot" style="--swatch:var(--important)">Viktiga datum</span><span class="dot" style="--swatch:var(--travel)">Resa · slutmål</span>
         </div>
@@ -240,47 +245,50 @@
             <tr><th scope="col">Aktivitet</th><th scope="col">Datum</th><th scope="col">Kategori</th><th scope="col">Beskrivning</th></tr>
           </thead>
           <tbody>
-            <tr>
+            <tr data-end="2026-11-02">
               <td>Försäljning Klubbrabatten</td><td class="date">21 sep - 2 nov 2026</td><td><span class="category" style="--tag:var(--sales)">Försäljning</span></td><td>Försäljning av Klubbrabatten.</td>
             </tr>
-            <tr>
+            <tr data-end="2026-10-04">
               <td>Försäljning Pepparkakor</td><td class="date">21 sep - 4 okt 2026</td><td><span class="category" style="--tag:var(--sales)">Försäljning</span></td><td>Försäljning av pepparkakor i plåtburk.</td>
             </tr>
-            <tr>
+            <tr data-end="2026-10-02">
               <td>Sista dag anmälan projektet</td><td class="date">2 okt 2026</td><td><span class="category" style="--tag:var(--important)">Viktiga datum</span></td><td>Sista dag för anmälan till projektet och betalning av anmälningsavgift.</td>
             </tr>
-            <tr>
+            <tr data-end="2026-11-06">
               <td>Försäljning Ullmax</td><td class="date">5 okt - 6 nov 2026</td><td><span class="category" style="--tag:var(--sales)">Försäljning</span></td><td>Försäljning av Ullmax.</td>
             </tr>
-            <tr>
+            <tr data-end="2026-10-16">
               <td>Halloween disco</td><td class="date">16 okt 2026</td><td><span class="category" style="--tag:var(--disco)">Disco</span></td><td>Disco på Morkarlbyhöjden med Halloween-tema.</td>
             </tr>
-            <tr>
+            <tr data-end="2026-10-17">
               <td>Toleransjoggen</td><td class="date">17 okt 2026</td><td><span class="category" style="--tag:var(--event)">Arrangemang</span></td><td>Springlopp i Hemus för att samla in pengar till projektet.</td>
             </tr>
-            <tr>
+            <tr data-end="2026-11-29">
+              <td>Försäljning Toalettpapper</td><td class="date">4-29 nov 2026</td><td><span class="category" style="--tag:var(--sales)">Försäljning</span></td><td>Försäljning av toapapper och hushållspapper.</td>
+            </tr>
+            <tr data-end="2026-11-05">
               <td>Företagarfrukost Mora Hotell</td><td class="date">5 nov 2026</td><td><span class="category" style="--tag:var(--event)">Arrangemang</span></td><td>Info om Toleransprojektet på företagarfrukosten.</td>
             </tr>
-            <tr>
-              <td>Försäljning Toalettpapper</td><td class="date">9 nov - 6 dec 2026</td><td><span class="category" style="--tag:var(--sales)">Försäljning</span></td><td>Försäljning av toapapper och hushållspapper.</td>
-            </tr>
-            <tr>
+            <tr data-end="2026-11-10">
               <td>Informationsmöte Toleransprojektet</td><td class="date">10 nov 2026</td><td><span class="category" style="--tag:var(--meeting)">Möte</span></td><td>Informationsmöte med status om Toleransprojektet i Mora Gymnasiums Aula.</td>
             </tr>
-            <tr>
-              <td>Julskyltningen</td><td class="date">29 nov 2026</td><td><span class="category" style="--tag:var(--event)">Arrangemang</span></td><td>Försäljning av fika och kransar på julskyltningen.</td>
-            </tr>
-            <tr>
+            <tr data-end="2026-11-30">
               <td>Fikaförsäljning Julshow</td><td class="date">30 nov 2026</td><td><span class="category" style="--tag:var(--event)">Arrangemang</span></td><td>Fikaförsäljning på Kulturskolan Mirandas Julshow.</td>
             </tr>
-            <tr>
+            <tr data-end="2026-12-01">
               <td>Fikaförsäljning Julshow</td><td class="date">1 dec 2026</td><td><span class="category" style="--tag:var(--event)">Arrangemang</span></td><td>Fikaförsäljning på Kulturskolan Mirandas Julshow.</td>
             </tr>
-            <tr>
-              <td>Föreläsning Förintelsens Dag</td><td class="date">27 jan 2027</td><td><span class="category" style="--tag:var(--event)">Arrangemang</span></td><td>Föreläsning i samband med Förintelsens minnesdag.</td>
+            <tr data-end="2027-01-27">
+              <td>Föreläsning Förintelsens Minnesdag</td><td class="date">27 jan 2027</td><td><span class="category" style="--tag:var(--event)">Arrangemang</span></td><td>Föreläsning i samband med Förintelsens minnesdag.</td>
             </tr>
-            <tr class="goal-row">
-              <td>Resa till Polen (Preliminärt)</td><td class="date">3-6 jun 2027</td><td><span class="category" style="--tag:var(--travel)">Resa · slutmål</span></td><td>Avslutande resan till Krakow i Polen.</td>
+            <tr data-end="2027-02-12">
+              <td>Disco (Preliminärt)</td><td class="date">12 feb 2027</td><td><span class="category" style="--tag:var(--disco)">Disco</span></td><td>Disco med tema Alla hjärtans dag.</td>
+            </tr>
+            <tr data-end="2027-03-05">
+              <td>Jobb Vasaloppet (Preliminärt)</td><td class="date">26 feb-5 mar 2027</td><td><span class="category" style="--tag:var(--event)">Arrangemang</span></td><td>Arbetspass på Vasaloppet 30 och Stafettvasan.</td>
+            </tr>
+            <tr class="goal-row" data-end="2027-06-06">
+              <td>Resa till Polen</td><td class="date">3-6 jun 2027</td><td><span class="category" style="--tag:var(--travel)">Resa · slutmål</span></td><td>Avslutande resan till Krakow i Polen.</td>
             </tr>
           </tbody>
         </table>
@@ -326,6 +334,7 @@
           });
 
           document.getElementById("fundraising-total").textContent = `${money.format(total)} av ${money.format(goal)}`;
+          document.getElementById("fundraising-percent").textContent = goal > 0 ? `${Math.round(total / goal * 100)} %` : "–";
           document.getElementById("fundraising-status").textContent = goal > 0
             ? `${Math.round(total / goal * 100)} % av målet · ${money.format(Math.max(goal - total, 0))} kvar`
             : "Ange insamlingsmålet i Excel-filen";
@@ -357,7 +366,12 @@
       document.addEventListener("keydown", event => {
         if (event.key === "Escape") tasks.forEach(closeTask);
       });
-      console.assert(tasks.length === 14, "Fjorton aktiviteter ska vara klickbara");
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      document.querySelectorAll("tbody tr[data-end]").forEach(row => {
+        if (new Date(`${row.dataset.end}T00:00:00`) < today) row.classList.add("is-past");
+      });
+      console.assert(tasks.length === 15, "Femton aktiviteter ska vara klickbara");
     </script>
   </main>
 </body>
